@@ -4,7 +4,7 @@ import { defineConfig } from "drizzle-kit";
 config({ path: '.env' });
 
 export default defineConfig({
-  schema: ["./db/schema.ts", "./db/auth-schema.ts"],
+  schema: ["./db/schema.ts", "./db/auth-schema.ts", "./db/trip-schema.ts"],
   out: "./migrations",
   dialect: "postgresql",
   dbCredentials: {
