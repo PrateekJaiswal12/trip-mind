@@ -53,7 +53,7 @@ export async function createTrip(formData: FormData) {
         status: "draft",
     });
 
-    redirect(`/trip/${tripId}`);
+    redirect(`/plan/${tripId}`);
 }
 
 export async function getTrips() {

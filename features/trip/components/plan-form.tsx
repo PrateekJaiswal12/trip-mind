@@ -18,6 +18,7 @@ import { Select } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { createTrip } from "@/features/trip/actions";
 import { cities } from "@/features/trip/data/cities";
+import { NativeSelect } from "@/components/ui/native-select";
 
 export function PlanForm() {
   const router = useRouter();
@@ -54,7 +55,7 @@ export function PlanForm() {
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="flex flex-col gap-2">
               <Label htmlFor="origin">From</Label>
-              <Select
+              <NativeSelect
                 id="origin"
                 name="origin"
                 value={origin}
@@ -72,11 +73,11 @@ export function PlanForm() {
                     {city}
                   </option>
                 ))}
-              </Select>
+              </NativeSelect>
             </div>
             <div className="flex flex-col gap-2">
               <Label htmlFor="destination">To</Label>
-              <Select
+              <NativeSelect
                 id="destination"
                 name="destination"
                 value={destination}
@@ -94,7 +95,7 @@ export function PlanForm() {
                     {city}
                   </option>
                 ))}
-              </Select>
+              </NativeSelect>
             </div>
           </div>
 

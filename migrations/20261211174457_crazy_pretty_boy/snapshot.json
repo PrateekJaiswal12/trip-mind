@@ -1,0 +1,38 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "553c03bf-cc77-4786-811d-a0724a46c37c",
+  "prevIds": [
+    "6355a52f-d73f-4744-8b21-7ab5439816d2"
+  ],
+  "footprints": [
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "trip",
+        "plan"
+      ],
+      "writes": [
+        "s|colprop|public.trip.plan.notNull"
+      ],
+      "reads": [
+        "n|tbl|public.trip",
+        "n|sch|public",
+        "n|col|public.trip.plan"
+      ],
+      "sqlHash": "15b60e0172dcf925"
+    }
+  ],
+  "deltas": [
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"trip\",\"plan\"]",
+      "set": {
+        "notNull": false
+      }
+    }
+  ]
+}
