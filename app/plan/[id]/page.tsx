@@ -1,10 +1,12 @@
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 
 import { requireAuth } from "@/features/auth/actions";
 import { getTrip } from "@/features/trip/actions";
+import { TripDetailSkeleton } from "@/features/trip/components/trip-detail-skeleton";
 import { TripDetailView } from "@/features/trip/components/trip-detail-view";
 
-export default async function TripDetailPage({
+async function TripDetailContent({
   params,
 }: {
   params: Promise<{ id: string }>;
@@ -18,9 +20,19 @@ export default async function TripDetailPage({
     notFound();
   }
 
+  return <TripDetailView trip={trip} />;
+}
+
+export default function TripDetailPage({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
   return (
     <div className="flex flex-1 p-6">
-      <TripDetailView trip={trip} />
+      <Suspense fallback={<TripDetailSkeleton />}>
+        <TripDetailContent params={params} />
+      </Suspense>
     </div>
   );
 }

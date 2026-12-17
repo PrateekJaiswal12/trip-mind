@@ -11,9 +11,10 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-// import { usePlanStream } from "@/features/ai/hooks/use-plan-stream";
-// import { AddToCalendarButton } from "@/features/trip/components/add-to-calendar-button";
-// import { TripPlanDisplay } from "@/features/trip/components/trip-plan-display";
+import { usePlanStream } from "@/features/ai/hooks/use-plan-stream";
+import { AddToCalendarButton } from "@/features/trip/components/add-to-calendar-button";
+import { TripItineraryShimmer } from "@/features/trip/components/trip-detail-skeleton";
+import { TripPlanDisplay } from "@/features/trip/components/trip-plan-display";
 import type { TripPlan, TripStatus } from "@/features/trip/types";
 
 type TripDetailViewProps = {
@@ -61,8 +62,8 @@ function StatusBadge({ status }: { status: TripStatus }) {
 
 export function TripDetailView({ trip }: TripDetailViewProps) {
   const status = trip.status as TripStatus;
-  // const { generatePlan, isGenerating, streamingText, toolsUsed } =
-  //   usePlanStream();
+  const { generatePlan, isGenerating, streamingText, toolsUsed } =
+    usePlanStream();
 
   return (
     <div className="mx-auto flex w-full max-w-3xl flex-col gap-6">
@@ -82,15 +83,15 @@ export function TripDetailView({ trip }: TripDetailViewProps) {
         </div>
         <div className="flex shrink-0 gap-2">
           <Button
-            // disabled={isGenerating || status === "planned"}
-            // onClick={() => generatePlan(trip.id)}
+            disabled={isGenerating || status === "planned"}
+            onClick={() => generatePlan(trip.id)}
           >
             Generate plan
           </Button>
-          {/* <AddToCalendarButton
+          <AddToCalendarButton
             tripId={trip.id}
             disabled={status !== "planned"}
-          /> */}
+          />
         </div>
       </div>
 
@@ -136,7 +137,7 @@ export function TripDetailView({ trip }: TripDetailViewProps) {
         </Card>
       </div>
 
-      {/* {isGenerating && (
+      {isGenerating && (
         <Card>
           <CardHeader>
             <CardTitle>Planning your trip</CardTitle>
@@ -167,7 +168,9 @@ export function TripDetailView({ trip }: TripDetailViewProps) {
 
       {trip.plan ? (
         <TripPlanDisplay plan={trip.plan} />
-      ) : !isGenerating ? ( */}
+      ) : isGenerating ? (
+        <TripItineraryShimmer />
+      ) : (
         <Card>
           <CardHeader>
             <CardTitle>Itinerary</CardTitle>
@@ -186,7 +189,7 @@ export function TripDetailView({ trip }: TripDetailViewProps) {
             </div>
           </CardContent>
         </Card>
-      {/* ) : null} */}
+      )}
 
       <Button
         variant="ghost"

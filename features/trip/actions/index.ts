@@ -1,6 +1,7 @@
 "use server";
 
-import { desc, eq } from "drizzle-orm";
+import { and, desc, eq } from "drizzle-orm";
+import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 
 import { db } from "@/db/drizzle";
@@ -98,5 +99,21 @@ export async function updateTrip(id: string, plan: TripPlan) {
     })
     .where(eq(trip.id, id));
 
+    return { success: true };
+}
+
+export async function deleteTrip(id: string) {
+    const session = await requireAuth();
+
+    const deleted = await db
+        .delete(trip)
+        .where(and(eq(trip.id, id), eq(trip.userId, session.user.id)))
+        .returning({ id: trip.id });
+
+    if (deleted.length === 0) {
+        return { success: false };
+    }
+
+    revalidatePath("/dashboard");
     return { success: true };
 }
