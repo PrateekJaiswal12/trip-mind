@@ -23,6 +23,10 @@ export function AddToCalendarButton({
     startTransition(async () => {
       try {
         const result = await addTripToCalendar(tripId);
+        if (!result.success) {
+          toast.error(result.error);
+          return;
+        }
         setAdded(true);
         toast.success(
           `Added ${result.eventsCreated} event${result.eventsCreated === 1 ? "" : "s"} to Google Calendar`,
