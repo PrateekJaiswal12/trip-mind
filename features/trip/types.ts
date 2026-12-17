@@ -1,22 +1,20 @@
-// import type { Flight, Hotel } from "@/features/ai/data/mock-travel";
+import type { Flight, Hotel } from "@/features/ai/data/mock-travel";
 
 export type TripStatus = "draft" | "planned";
 
-export type TripPlan = Record<string, unknown>;
+export type PlanDay = {
+  day: number;
+  date: string;
+  title: string;
+  activities: string[];
+};
 
-// export type PlanDay = {
-//   day: number;
-//   date: string;
-//   title: string;
-//   activities: string[];
-// };
-
-// export type TripPlan = {
-//   summary: string;
-//   flight: Flight;
-//   hotel: Hotel;
-//   days: PlanDay[];
-// };
+export type TripPlan = {
+  summary: string;
+  flight: Flight;
+  hotel: Hotel;
+  days: PlanDay[];
+};
 
 export type Trip = {
   id: string;
